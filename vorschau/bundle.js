@@ -651,7 +651,6 @@ function bootMovie(v){
 }
 let stopPreview=()=>{};
 function movieSection(pre){
- if(lang!=='de')return '';
  const own=lang==='de'||lang==='en',file=filmFile('Querformat');
  return `<section id="film" class="wrap" aria-label="${D.motto.join(' ')}" dir="ltr">
  <div class="spotBox">
