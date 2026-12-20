@@ -1,0 +1,12 @@
+/* Gemeinsame Grundlage aller Seiten: Schriften liegen auf dem eigenen Server (keine Verbindung zu Google) */
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-600.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-600.woff) format("woff");font-weight:600 700;font-display:swap}
+:root{--bg:#07080c;--bg2:#100e0d;--line:#332a1c;--text:#f6f1e7;--muted:#b3ac9f;--gold:#e5b252;--hell:#f7d787;--tief:#bc8427;--ink:#1b1406}
+html body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html h1{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+html h2{color:inherit}
+a{color:var(--gold)}
+.marke{display:inline-flex;align-items:center;gap:.5em;font:600 1.35rem/1 Cormorant,Georgia,serif;letter-spacing:.2em;color:var(--text)!important;text-decoration:none;white-space:nowrap}
+.marke svg{width:1.35em;height:1.35em;flex:none}
+.marke small{font:600 .5em Inter,sans-serif;letter-spacing:.3em;color:var(--gold);align-self:flex-end;margin:0 0 .25em -.2em}

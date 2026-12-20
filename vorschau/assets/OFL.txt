@@ -1,0 +1,3 @@
+Cormorant: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+Inter: Copyright The Inter Project Authors (github.com/rsms/inter)
+Lizenz: SIL Open Font License, Version 1.1 - https://openfontlicense.org
