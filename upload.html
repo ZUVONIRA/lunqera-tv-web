@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist hochladen – LUNQERA TV</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon-192.png">
+<style>
+@font-face{font-family:Cormorant;src:url(assets/title.woff);font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/body.woff);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/bold.woff);font-weight:500 900;font-display:swap}
+:root{--bg:#080808;--bg2:#111;--line:#ffffff24;--text:#faf8f2;--muted:#b7b7c0;--gold:#f4ce88;--err:#f87171;--ok:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+header{border-bottom:1px solid var(--line)}
+.nav{max-width:720px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em}
+.brand img{width:32px;height:32px;border-radius:8px}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+h1{font:600 clamp(2.2rem,8vw,3.1rem)/1.05 Cormorant,Georgia,serif;letter-spacing:-.02em;margin-bottom:12px}
+.btn.pri,.tab.on{background:linear-gradient(118deg,#ffe9b5,#f4cc7f 62%,#e9b560)!important;border-color:transparent!important}
+input[type=file]{padding:9px 12px;color:var(--muted)}input::file-selector-button{font:600 14px Inter,sans-serif;background:#2b261c;color:var(--gold);border:0;border-radius:8px;padding:7px 14px;margin-inline-end:12px;cursor:pointer}
+h2{font-size:1.15rem;margin-bottom:14px}
+p{color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--bg2);padding:24px;margin-top:24px}
+label{display:block;font-size:.9rem;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;min-height:46px;border-radius:10px;border:1px solid #6b7280;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;padding:0 14px}
+input:focus,select:focus,.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;font-size:1rem}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#16120a}
+.tabs{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tab{border:1px solid #6b7280;background:none;color:var(--muted);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+.tab.on{background:var(--gold);color:#16120a;border-color:var(--gold)}
+.msg{margin-top:14px;font-size:.95rem}
+.art{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:8px}.tab,.lang,.btn,.nav a{min-height:44px}.nav a{display:inline-flex;align-items:center}
+.fm{margin-top:6px;font-size:.88rem}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.list{list-style:none;margin-top:8px}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list small{display:block;color:var(--muted)}
+input[aria-invalid=true]{border-color:var(--err)}
+.hint{font-size:.88rem;margin-top:16px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;color:#c9ccd3}
+.check input{width:20px;min-height:20px;margin-top:3px;flex:none}
+.demo{background:#d9b25e1a;border:1px solid #d9b25e55;border-radius:10px;padding:10px 14px;font-size:.88rem;color:#e8d3a3;margin-top:18px}
+.brand{font:600 20px/1 Cormorant,Georgia,serif;letter-spacing:.12em;white-space:nowrap}.nav>span a{white-space:nowrap}
+@media(max-width:420px){.brand{font-size:16px;gap:7px}.brand img{width:26px;height:26px}.nav{padding:0 14px}.lang{max-width:104px}}
+[hidden]{display:none!important}
+.lang{min-height:40px;border-radius:10px;border:1px solid #6b7280;background:var(--bg);color:var(--text);font:500 .9rem system-ui,sans-serif;padding:0 8px;width:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.check input{margin-inline-end:0}
+.btn.big{width:100%;min-height:52px;font-size:1.05rem}
+#up h2{display:flex;align-items:center;gap:10px}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="index.html"><img src="assets/icon-192.png" alt="">LUNQERA TV</a><span style="display:flex;gap:12px;align-items:center"><span id="langBox"></span><a href="index.html" style="color:var(--muted)" data-t="uBack">← Zurück</a></span></div></header>
+<main>
+ <h1 data-t="upBtn">Playlist hochladen</h1>
+ <p data-t="uIntro">Gib die MAC-Adresse und den Geräteschlüssel aus der App ein (Einstellungen → Playlist per Website).</p>
+ <div class="demo" id="demoBox" data-t="uDemo">Vorschau: Diese Seite ist noch nicht mit einem Server verbunden. Zum Ausprobieren: MAC <b>00:1A:79:4C:2E:91</b>, Schlüssel <b>482913</b>.</div>
+
+ <form class="card" id="up" novalidate>
+  <h2 data-t="conH">1. Dein Gerät</h2>
+  <div class="row">
+   <div><label for="id" data-t="mMac">MAC-Adresse</label><input id="id" autocomplete="off" placeholder="00:1A:79:4C:2E:91" maxlength="17" aria-describedby="idMsg"><p class="msg err fm" id="idMsg" hidden></p></div>
+   <div><label for="key" data-t="mKey">Geräteschlüssel</label><input id="key" aria-describedby="keyMsg" inputmode="numeric" autocomplete="off" placeholder="6 Ziffern" data-tp="keyPh" maxlength="7"><p class="msg err fm" id="keyMsg" hidden></p></div>
+  </div>
+  <h2 id="artH" data-t="addH" style="margin-top:30px">2. Deine Playlist</h2>
+  <p class="art" id="artL" data-t="kindL">Playlist-Typ</p>
+  <div class="tabs" role="radiogroup" aria-labelledby="artL">
+   <button class="tab on" type="button" role="radio" aria-checked="true" data-k="m3u" data-t="tabM3u">M3U-Link</button>
+   <button class="tab" type="button" role="radio" aria-checked="false" tabindex="-1" data-k="file" data-t="tabFile">M3U-Datei</button>
+   <button class="tab" type="button" role="radio" aria-checked="false" tabindex="-1" data-k="xtream">Xtream</button>
+   <button class="tab" type="button" role="radio" aria-checked="false" tabindex="-1" data-k="mac">MAC-Portal</button>
+  </div>
+  <label for="name" data-t="name">Name</label><input id="name" placeholder="z. B. Mein Anbieter" data-tp="namePh">
+  <div data-f="m3u"><label for="m3u" data-t="m3uL">M3U-Adresse</label><input id="m3u" type="url" placeholder="http://…/get.php?…"><label for="epg" data-t="epgL">EPG-Adresse (optional)</label><input id="epg" type="url" placeholder="http://…/xmltv.php"></div>
+  <div data-f="file" hidden><label for="mf" data-t="fileL">M3U-Datei wählen</label><input id="mf" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"><p class="hint" data-t="fileHint">Eine Datei wird nicht automatisch aktualisiert. Hast du einen M3U-Link, nimm besser diesen.</p></div>
+  <div data-f="xtream" hidden><label for="xs" data-t="server">Server</label><input id="xs" type="url" placeholder="http://server:8080"><div class="row"><div><label for="xu" data-t="user">Benutzername</label><input id="xu" autocomplete="off"></div><div><label for="xp" data-t="pass">Passwort</label><input id="xp" type="password" autocomplete="off"></div></div></div>
+  <div data-f="mac" hidden><label for="ms" data-t="portal">Portal-Adresse</label><input id="ms" type="url" placeholder="http://portal/c/"><p class="hint" data-t="portalHint">Das Portal wird mit der MAC-Adresse dieses Geräts verwendet. Gib diese MAC deinem Anbieter.</p></div>
+  <label class="check" data-t="okChk"><input type="checkbox" id="ok"> Ich bestätige, dass ich berechtigt bin, diese Playlist zu nutzen.</label>
+  <div style="margin-top:20px"><button class="btn pri big" type="submit" data-t="upload">Hochladen</button></div>
+  <p class="msg" id="addMsg" role="status"></p>
+  <p class="hint" data-t="after">Danach in der App auf <b>Aktualisieren</b> tippen. Die Daten werden verschlüsselt übertragen und nach dem Abholen durch die App vom Server gelöscht, spätestens nach 7 Tagen.</p>
+ </form>
+
+ <div class="card" id="dev" hidden>
+  <h2 data-t="listH">Playlists auf diesem Gerät</h2>
+  <p id="devName"></p>
+  <ul class="list" id="list"></ul>
+  <p class="hint" id="empty" data-t="empty">Noch keine Playlist hochgeladen.</p>
+ </div>
+
+ <form class="card" id="status" novalidate>
+  <h2 data-t="mCheck">Gerät prüfen</h2>
+  <p data-t="stP">Prüfe, ob dein Gerät bereit ist und ob Playlists auf Abholung warten.</p>
+  <div class="row"><div><label for="sid" data-t="mMac">MAC-Adresse</label><input id="sid" autocomplete="off" placeholder="00:1A:79:4C:2E:91" maxlength="17"></div><div style="display:flex;align-items:flex-end"><button class="btn" type="submit" style="width:100%" data-t="stBtn">Prüfen</button></div></div>
+  <p class="msg" id="stMsg" role="status"></p>
+ </form>
+</main>
+<script src="i18n.js"></script>
+<script type="module">
+import { UPLOAD_API as API0, MAX_M3U_BLOB, MAX_M3U_TEXT, normMac, authHash, encryptBytes, encryptPayload, fingerprint, packText, readM3U } from './webupload.js';
+const UPLOAD_API=location.hostname==='localhost'?'':API0; // lokal testen
+const $=s=>document.querySelector(s);
+// Echter Betrieb nur auf lunqera.tv (oder mit ?live). In der Vorschau: Demo ohne Server.
+const LIVE=/(^|\.)lunqera\.tv$/.test(location.hostname)||new URLSearchParams(location.search).has('live');
+// Namen kennt nur dieser Tab; auf dem Server liegen sie verschlüsselt und nur die App kann sie lesen
+const names=new Map();let qrCheck=null;
+const DEMO={id:'00:1A:79:4C:2E:91',key:'482913'};
+let items=[];let kind='m3u';let auth=null;
+if(LIVE)$('#demoBox').hidden=true;
+$('#langBox').innerHTML=langSelect();document.querySelector('select.lang').addEventListener('change',e=>applyLang(e.target.value));
+window.onLang=()=>{if(!$('#dev').hidden)render()};applyLang(LQ_LANG);
+['#id','#sid'].forEach(s=>$(s).addEventListener('input',e=>{e.target.value=normMac(e.target.value)}));
+// QR-Code vom Fernseher: MAC ist schon ausgefüllt, nur noch den 6-stelligen Schlüssel eingeben
+{const qm=new URLSearchParams(location.search).get('mac');if(qm){const v=normMac(qm);if(v.length===17){const c=/^#p=([0-9a-f]{32})$/.exec(location.hash);if(c)qrCheck={mac:v,p:c[1]};
+ // MAC nicht in der Adresszeile stehen lassen
+ try{const u=new URL(location.href);u.searchParams.delete('mac');u.hash='';history.replaceState(null,'',u)}catch{}$('#id').value=v;$('#sid').value=v;setTimeout(()=>$('#key').focus(),300)}}}
+$('#key').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPE={m3u:'M3U',file:'M3U',xtream:'Xtream',mac:'MAC-Portal'};
+async function call(path,body){
+ const r=await fetch(UPLOAD_API+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+ let j={};try{j=await r.json()}catch{}
+ return {status:r.status,j};
+}
+function errMsg(st,j){
+ if(st===403)return t('eLogin');if(st===404)return t('stErr');if(st===429)return t('eLocked');
+ if(st===409&&j.error==='FULL')return t('eFull');if(st===413)return t('eBig');if(st==='FILE')return t('eFile');return t('eNet');
+}
+function render(){
+ $('#list').innerHTML=items.map((x,i)=>`<li><div>${esc(x.name)}<small>${esc(x.type)} · ${t('waiting')}</small></div><button class="btn" type="button" data-del="${i}">${t('del')}</button></li>`).join('');
+ $('#empty').hidden=items.length>0;
+}
+async function loadList(){
+ const r=await call('/api/list',{mac:auth.mac,h:auth.h});
+ if(r.status!==200)throw r;
+ auth.pub=r.j.pub||'';items=[];
+ for(const it of r.j.items||[]){
+  const n=names.get(it.id);items.push({id:it.id,name:n?.name||t('defName'),type:n?.type||new Date(it.t).toLocaleString(LQ_LANG,{dateStyle:'short',timeStyle:'short'})});
+ }
+ $('#devName').textContent=t('devPre')+' '+auth.mac;$('#dev').hidden=false;render();
+}
+$('#list').addEventListener('click',async e=>{const i=e.target.dataset.del;if(i==null)return;
+ const it=items[+i];
+ if(LIVE&&auth&&it.id){try{const r=await call('/api/delete',{mac:auth.mac,h:auth.h,id:it.id});if(r.status!==200)throw r}catch(x){$('#addMsg').className='msg err';$('#addMsg').textContent=errMsg(x.status,x.j||{});return}}
+ items.splice(+i,1);render();
+});
+const tabs=[...document.querySelectorAll('.tab')];
+// Einzelauswahl: Pfeiltasten wechseln, Screenreader sagen an, was gewählt ist
+document.querySelector('.tabs').addEventListener('keydown',e=>{const n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!n)return;e.preventDefault();
+ const dir=document.documentElement.dir==='rtl'&&/Left|Right/.test(e.key)?-n:n;const x=tabs[(tabs.findIndex(b=>b.dataset.k===kind)+dir+tabs.length)%tabs.length];x.click();x.focus()});
+tabs.forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;
+ tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1});
+ document.querySelectorAll('[data-f]').forEach(f=>f.hidden=f.dataset.f!==kind)}));
+$('#up').addEventListener('submit',async e=>{e.preventDefault();const m=$('#addMsg');const btn=e.target.querySelector('button[type=submit]');
+ const mac=normMac($('#id').value),key=$('#key').value;
+ const bm=mac.length!==17,bk=key.length!==6;[['#id',bm],['#key',bk]].forEach(([s,x])=>$(s).setAttribute('aria-invalid',x));
+ $('#idMsg').textContent=t('mMac')+': 00:1A:79:12:34:56';$('#keyMsg').textContent=t('mKey')+': '+t('keyPh');$('#idMsg').hidden=!bm;$('#keyMsg').hidden=!bk;
+ if(bm||bk){$(bm?'#id':'#key').focus();m.className='msg err';m.textContent=t('eLogin');return}
+ const need={m3u:['#m3u'],file:['#mf'],xtream:['#xs','#xu','#xp'],mac:['#ms']}[kind];
+ if(need.some(s=>!$(s).value.trim())){m.className='msg err';m.textContent=t('eFill');return}
+ if(!$('#ok').checked){m.className='msg err';m.textContent=t('eOk');return}
+ const name=$('#name').value.trim();
+ const file=kind==='file'?$('#mf').files[0]:null;
+ if(file&&file.size>MAX_M3U_TEXT){m.className='msg err';m.textContent=t('eBig');return}
+ const p=file?{kind,name:name||file.name.replace(/\.m3u8?$/i,''),fileName:file.name.slice(0,120)}:{kind,name,url:$('#m3u').value.trim(),epg:$('#epg').value.trim(),server:$('#xs').value.trim(),user:$('#xu').value.trim(),pass:$('#xp').value,portal:$('#ms').value.trim()};
+ if(!LIVE){
+  if(mac!==DEMO.id||key!==DEMO.key){m.className='msg err';m.textContent=t('eLogin');return}
+  items.push({name:name||t('defName'),type:TYPE[kind]});$('#devName').textContent=t('devPre')+' '+mac;$('#dev').hidden=false;render();
+ }else{
+  btn.disabled=true;
+  try{
+   auth={mac,key,h:await authHash(mac,key)};
+   await loadList();
+   // Ohne Geräteschlüsselpaar (alte App) oder bei falschem Prüfwert aus dem QR-Code wird nichts verschickt
+   if(!auth.pub||(qrCheck&&qrCheck.mac===mac&&qrCheck.p!==await fingerprint(auth.pub)))throw {status:403};
+   let blob;
+   if(file){
+    m.className='msg';m.textContent='…';
+    const text=readM3U(new Uint8Array(await file.arrayBuffer()));if(!text)throw {status:'FILE'};
+    const z=await packText(text);p.gz=z.gz;
+    const {data:bin,fk}=await encryptBytes(z.data);p.fk=fk;if(bin.length>MAX_M3U_BLOB)throw {status:413};
+    const f=await fetch(UPLOAD_API+'/api/file',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-LQ-Mac':mac,'X-LQ-Hash':auth.h},body:bin});
+    const j=await f.json().catch(()=>({}));if(f.status!==200)throw {status:f.status,j};blob=j.file;
+   }
+   const data=await encryptPayload(mac,auth.pub,p);
+   const r=await call('/api/upload',{mac,h:auth.h,data,...(blob?{file:blob}:{})});
+   if(r.status!==200)throw r;
+   if(r.j.id)names.set(r.j.id,{name:p.name,type:TYPE[kind]});
+   await loadList();
+  }catch(x){m.className='msg err';m.textContent=errMsg(x.status,x.j||{});btn.disabled=false;return}
+  btn.disabled=false;
+ }
+ ['#name','#mf','#m3u','#epg','#xs','#xu','#xp','#ms'].forEach(s=>$(s).value='');$('#ok').checked=false;
+ m.className='msg ok';m.textContent=LIVE?t('okUpLive'):t('okUp');
+});
+$('#status').addEventListener('submit',async e=>{e.preventDefault();const m=$('#stMsg');const mac=normMac($('#sid').value);
+ if(!LIVE){if(mac===DEMO.id){m.className='msg ok';m.textContent=t('stOk').replace('{n}',items.length)}else{m.className='msg err';m.textContent=t('stErr')}return}
+ try{const r=await fetch(UPLOAD_API+'/api/status?mac='+encodeURIComponent(mac));const j=await r.json();
+  if(!j.registered){m.className='msg err';m.textContent=t('stErr');return}
+  m.className='msg ok';m.textContent=t('stOk').replace('{n}',j.pending);
+ }catch{m.className='msg err';m.textContent=t('eNet')}
+});
+</script>
+</body>
+</html>
