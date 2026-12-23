@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs>
+<linearGradient id="ft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4D2"/><stop offset="1" stop-color="#E2C27A"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A55A"/><stop offset="1" stop-color="#7E5E25"/></linearGradient>
+<linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8B566"/><stop offset="1" stop-color="#9C7A35"/></linearGradient>
+<mask id="fgap" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="white"/>
+<path d="M12 9 L20 24 L12 39 M20 24 L38 24" stroke="black" stroke-width="0.9" fill="none" stroke-linejoin="round"/></mask>
+<radialGradient id="bg" cx="0.32" cy="0.22" r="1"><stop offset="0" stop-color="#1C1F2C"/><stop offset="0.6" stop-color="#0B0C12"/><stop offset="1" stop-color="#05060A"/></radialGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#D6B46A" stop-opacity="0.22"/><stop offset="1" stop-color="#D6B46A" stop-opacity="0"/></radialGradient>
+</defs><rect width="48" height="48" rx="11" fill="url(#bg)"/><g transform="translate(4 4) scale(0.8333333333333334)"><g mask="url(#fgap)"><path d="M12 9 L38 24 L20 24 Z" fill="url(#ft)"/><path d="M12 9 L20 24 L12 39 Z" fill="url(#fl)"/><path d="M20 24 L38 24 L12 39 Z" fill="url(#fb)"/></g></g></svg>

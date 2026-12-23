@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#06070B" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="robots" content="noindex" />
+    <title>LUNQERA TV</title>
+    <script>
+    // Vorführ-Fassung: eigener Speicher nur für dieses Fenster, keine Anfragen nach aussen
+    (function () {
+      var q = new URLSearchParams(location.search), tv = q.get('tv') === '1', lang = q.get('l') || 'de';
+      function mem(init) { var m = new Map(Object.entries(init)); return { getItem: function (k) { return m.has(k) ? m.get(k) : null; }, setItem: function (k, v) { m.set(String(k), String(v)); }, removeItem: function (k) { m.delete(k); }, clear: function () { m.clear(); }, key: function (i) { return Array.from(m.keys())[i] || null; }, get length() { return m.size; } }; }
+      var t = Date.now(), h = function (kind, id, title, image, pos, dur, n) { return { key: kind + ':' + id, kind: kind, id: id, title: title, image: new URL('d/' + image, document.baseURI).href, position: pos, duration: dur, updatedAt: t - n * 36e5 }; };
+      var J = JSON.stringify;
+      var L = mem({ 'lunqera.lang': J(lang), 'lunqera.tv': tv ? '1' : '0', 'lunqera.onboarding.done': '1', 'lunqera.settings.v1': J({ quickStart: true, introSound: false, traktRecs: false, crashReports: false }),
+        'lunqera.favorites.v1': J({ channel: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'], movie: ['m0', 'm3'], series: ['s0', 's7', 's5', 's6'] }),
+        'lunqera.split.v1': J({ layout: 4, tiles: ['c1', 'c2', 'c3', 'c6'], audio: 0 }),
+        'lunqera.history.v1': J([h('movie', 'm2', 'Der Mondsee', 'b2.webp', 5760, 7080, 2), h('movie', 'm4', 'Horizont', 'b4.webp', 3300, 6720, 20), h('movie', 'm0', 'Akari', 'b0.webp', 5200, 7440, 30)]) });
+      try { Object.defineProperty(window, 'localStorage', { value: L, configurable: true }); Object.defineProperty(window, 'sessionStorage', { value: mem({ 'lunqera.intro.seen': '1' }), configurable: true }); } catch (e) { /* egal */ }
+      try { window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined; } catch (e) { /* egal */ }
+      var f = window.fetch; window.fetch = function (u, o) { var a = new URL(typeof u === 'string' ? u : u.url || u, document.baseURI); return a.origin === location.origin || a.protocol === 'blob:' || a.protocol === 'data:' ? f.call(window, u, o) : Promise.reject(new TypeError('Demo')); };
+    })();
+    </script>
+    <style id="demo-css">
+      @media (max-width: 700px) {
+        .player__info { flex-wrap: wrap !important; gap: 12px !important; width: auto !important; max-width: none !important; left: 12px !important; right: 12px !important; }
+        .player__info > div { flex: 1 1 calc(100% - 90px) !important; min-width: 0; }
+        .player__info-epg { white-space: normal !important; }
+        [class*="split"] video { object-fit: cover !important; }
+      }
+      [class*="split"] video { object-fit: cover !important; }
+      html[data-tv="1"], html[data-tv="1"] body { cursor: default; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-gWev1GPL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BSuN2uDp.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
