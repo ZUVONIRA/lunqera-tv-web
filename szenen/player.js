@@ -69,14 +69,15 @@
     return exit;
   }
   // Stummes Mosaik + jeweils genau eine Tonspur. Nur nach Nutzeraktion aufrufen.
+  // Am Ende einer Runde läuft von selbst das nächste Fenster mit Ton, bis jedes einmal dran war.
   function mosaic(video,report) {
     let session=null;
-    function choose(key) {
+    function choose(key,auto) {
       if (!windows.includes(key)) throw new RangeError('Unbekanntes Fenster');
       if (session?.key===key) { session.exit();return; }
       if (!session) {
         stop();
-        const s=session={key:'',audio:null,started:false};
+        const s=session={key:'',audio:null,started:false,turn:0,left:0};
         const g=guard(video,()=>{
           session=null;
           if(s.audio)clearMedia(s.audio);
@@ -94,7 +95,12 @@
         video.playsInline=true;
         video.loop=false;
         video.controls=false;
-        video.addEventListener('ended',g.exit,g.opts);
+        video.addEventListener('ended',()=>{
+          if(session!==s)return;
+          if(s.left<1){g.exit();return}
+          s.left--;s.started=false;
+          choose(windows[(windows.indexOf(s.key)+1)%windows.length],true);
+        },g.opts);
         video.addEventListener('error',()=>s.fail('error'),g.opts);
         video.addEventListener('waiting',()=>{
           s.reset?.();
@@ -108,10 +114,16 @@
         video.src=url('mosaik.mp4');
       }
       const s=session;
+      // Beim Weiterlaufen dieselbe Tonquelle behalten: Safari erlaubt Ton nur auf einer schon angetippten
       if(s.audio)clearMedia(s.audio);
-      const a=s.audio=new Audio();
+      const a=auto&&s.audio?s.audio:s.audio=new Audio();
+      a._request=null;a._objectURL=null;
+      if(!auto)s.left=windows.length-1;
       s.key=key;
-      const ok=()=>session===s && s.audio===a;
+      const turn=++s.turn;
+      const ok=()=>session===s && s.audio===a && s.turn===turn;
+      // Verweigert der Browser den Ton beim Weiterlaufen, endet die Runde still statt mit einer Fehlermeldung
+      const fail=reason=>{if(auto&&reason==='blocked')s.exit();else s.fail(reason)};
       report('loading',key);
       let ready=false;
       s.reset=()=>{ready=false};
@@ -132,7 +144,7 @@
                 a._objectURL=URL.createObjectURL(blob);
                 a.src=a._objectURL;
                 return a.play();
-              }).catch(e=>{if(ok())s.fail(e.name==='NotAllowedError'?'blocked':'error')});
+              }).catch(e=>{if(ok())fail(e.name==='NotAllowedError'?'blocked':'error')});
             return;
           }
           a.currentTime=video.currentTime;
@@ -144,13 +156,13 @@
       a.onplaying=a.onseeked=s.sync;
       a.onwaiting=()=>{if(ok()){ready=false;report('loading',key)}};
       a.onerror=()=>{if(ok())s.fail('error')};
-      a.onended=()=>{if(ok() && s.started && video.currentTime>8.7)s.exit()};
+      a.onended=null;
       a.src=url('ton/'+key+'.m4a');
       // Beide play()-Aufrufe liegen im selben Benutzerereignis.
       const audible=a.play();
       const visual=video.play();
       Promise.all([visual,audible]).then(s.sync).catch(e=>{
-        if(ok())s.fail(e.name==='NotAllowedError'?'blocked':'error');
+        if(ok())fail(e.name==='NotAllowedError'?'blocked':'error');
       });
     }
     return {choose,stop:()=>session?.exit()};

@@ -553,6 +553,8 @@ function mixState(state,key){
  if(state==='closed'){cancelAnimationFrame(mixLoop);if(!idle||calm)$$('.mix canvas:not(.aura)').forEach(c=>c.hidden=true)}
  mixDraw();
  if(state!=='loading')idleSync();
+ // Läuft der Ton von selbst zum nächsten Bild weiter, muss das Zeichnen wieder anlaufen
+ if(mixOn>=0||mixWait>=0)mixPaint();
 }
 function mixStop(){
  if(mixOn<0&&mixWait<0&&!mixFail)return;
