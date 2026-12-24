@@ -450,7 +450,6 @@ function topSection(pre){
  <header><div class="wrap mast"><a class="logo" href="#home" aria-label="Lunqera TV">${brand}</a>
  <nav aria-label="${t.nav_label}">${menu()}</nav>
  <div class="tools"><button class="language" data-a="languages" aria-label="${t.langL}">${flag(lang)}${lang.toUpperCase()}${i('down')}</button>
- ${btn('portal','upload','<span>'+t.portalUI.upBtn+'</span><b>'+listWord()+'</b>','outline small')}
  ${viewBtn()}<button class="burger" aria-expanded="false" aria-controls="drawer" aria-label="${t.nav_label}" data-a="menu">${i('menu')}</button></div>
  </div><div id="drawer" hidden>${menu()}${btn('portal','upload',t.portalUI.upBtn,'outline')}</div></header>
  <main id="main">
@@ -673,7 +672,7 @@ function bottom(){
  <p>${fmt(t.premium_trialBadge_other,{count:14})}${CONFIG.store?'':` · ${D.storeSoon}`}</p>
  ${CONFIG.store?`<a class="btn gold" href="${clean(CONFIG.store)}">Google Play ${i('up')}</a>`:`<a class="btn gold" href="#prices">${D.prices}${i('arrow')}</a>`}</div></section></main>
  <footer><div class="wrap"><div class="footbar"><a href="#home">${brand}</a>
- <div><button data-a="languages">${flag(lang)}${WORDS.langs.find(x=>x[0]===lang)[1]}</button><a href="hilfe/${lang==='de'?'index':lang}.html">${t.help}</a>${['priv','imp','agb'].map(x=>CONFIG[x]?`<a href="${clean(CONFIG[x])}${lang==='de'?'':'#'+(x==='priv'?lang:'en')}">${t[x]}</a>`:`<button data-a="legal:${x}">${t[x]}</button>`).join('')}<a href="mailto:support@lunqera.tv">${t.contact}</a></div></div>
+ <div><button data-a="languages">${flag(lang)}${WORDS.langs.find(x=>x[0]===lang)[1]}</button><button data-a="portal">${t.portalUI.upBtn}</button><a href="hilfe/${lang==='de'?'index':lang}.html">${t.help}</a>${['priv','imp','agb'].map(x=>CONFIG[x]?`<a href="${clean(CONFIG[x])}${lang==='de'?'':'#'+(x==='priv'?lang:'en')}">${t[x]}</a>`:`<button data-a="legal:${x}">${t[x]}</button>`).join('')}<a href="mailto:support@lunqera.tv">${t.contact}</a></div></div>
  <div class="smallprint">© ${new Date().getFullYear()} LUNQERA TV <span>${t.footP}</span></div>${lang==='de'?`<p class="smallprint soundCredit">Der Werbefilm enthält eine KI-generierte Stimme.</p>`:''}</div></footer>`
 }
 
