@@ -1,0 +1,58 @@
+# LUNQERA TV
+
+> LUNQERA TV is an IPTV player for Android, Android TV and Google TV. The app plays live TV, movies and series from your own playlist, on your TV, tablet and phone. Channels and movies are not included. LUNQERA TV does not sell channels or IPTV subscriptions.
+
+## Key facts
+
+- Type: video player app (IPTV player). It is not a streaming service, a TV provider or hardware.
+- Platforms: Android phones and tablets, Android TV, Google TV. Versions for iPhone, Fire TV, Samsung (Tizen) and LG (webOS) are in development.
+- Languages: 22 (Deutsch, English, Türkçe, Français, Italiano, Español, Português, Shqip, Srpski, Bosanski, Hrvatski, Русский, Українська, Polski, Čeština, Română, Nederlands, Magyar, Ελληνικά, Български, Македонски, العربية)
+- Price: Yearly: CHF 7.90 per year · CHF 0.66 a month · 14 days free. Lifetime: CHF 14.90 one-time · Launch price until 31 March 2027, then CHF 19.90. Swiss prices; in other countries Google Play shows the price in the local currency.
+- Availability: coming soon to Google Play
+- Publisher: Zuvonira Tas, c/o Frey Services GmbH, Eggstrasse 14f, 8134 Adliswil, Switzerland
+- Contact: support@lunqera.tv
+- Instagram: https://www.instagram.com/lunqera.tv/
+
+## Features
+
+- Live TV: Live TV, fast and clear. Channels by country and topic, with logos and what's on right now.
+- TV guide: The guide at a glance. What's on now and later, per channel and day. Set a reminder or record with one tap.
+- Movies & Series: Your library like a cinema. Movies and series sorted, with posters, trailers and descriptions in your language.
+- Split screen: Up to four channels at once. Match, news and a film side by side – audio follows the selected window.
+- Luna search: Search in plain language. Just ask, by text or voice. Luna searches your own playlist and the TV guide.
+
+## Frequently asked questions
+
+### What is LUNQERA TV?
+
+LUNQERA TV is an IPTV player for Android, Android TV and Google TV. The app plays live TV, movies and series from your own playlist, on your TV, tablet and phone. Channels and movies are not included.
+
+### Does LUNQERA TV include channels or movies?
+
+No. LUNQERA TV is a player. Content comes from your own playlist, for example from your TV provider.
+
+### How much does LUNQERA TV cost?
+
+Yearly: CHF 7.90 per year · CHF 0.66 a month · 14 days free. Lifetime: CHF 14.90 one-time · Launch price until 31 March 2027, then CHF 19.90.
+
+### What is the MAC address in the app?
+
+A fixed identifier the app creates for your device. Use it to upload playlists via the website or to sign in to a MAC portal. It stays the same until you reinstall the app.
+
+### Will LUNQERA TV come to iPhone, Fire TV, Samsung (Tizen) and LG (webOS)?
+
+Yes, these versions are in development. When they appear also depends on review by the respective stores.
+
+### How do I cancel the subscription?
+
+In Google Play under Profile → Payments & subscriptions → Subscriptions. Cancelling within the 14 days costs nothing.
+
+## Pages
+
+- [Home (English)](https://lunqera.tv/en.html)
+- [Home (German)](https://lunqera.tv/)
+- [Help (English)](https://lunqera.tv/hilfe/en.html)
+- [Privacy policy](https://lunqera.tv/privacy.html)
+- [Terms](https://lunqera.tv/agb.html)
+- [Imprint](https://lunqera.tv/impressum.html)
+- Other languages: [Türkçe](https://lunqera.tv/tr.html), [Français](https://lunqera.tv/fr.html), [Italiano](https://lunqera.tv/it.html), [Español](https://lunqera.tv/es.html), [Português](https://lunqera.tv/pt.html), [Shqip](https://lunqera.tv/sq.html), [Srpski](https://lunqera.tv/sr.html), [Bosanski](https://lunqera.tv/bs.html), [Hrvatski](https://lunqera.tv/hr.html), [Русский](https://lunqera.tv/ru.html), [Українська](https://lunqera.tv/uk.html), [Polski](https://lunqera.tv/pl.html), [Čeština](https://lunqera.tv/cs.html), [Română](https://lunqera.tv/ro.html), [Nederlands](https://lunqera.tv/nl.html), [Magyar](https://lunqera.tv/hu.html), [Ελληνικά](https://lunqera.tv/el.html), [Български](https://lunqera.tv/bg.html), [Македонски](https://lunqera.tv/mk.html), [العربية](https://lunqera.tv/ar.html)
