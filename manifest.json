@@ -1,5 +1,5 @@
 {
-"version": "2026-12-28 08:20",
+"version": "2026-12-28 08:42",
 "anzahl": 1103,
 "dateien": {
 "404.html": "155ca44f163ec54af3954611aa7ac7ac248ad907037276aec178dd4108824b65",
@@ -826,7 +826,7 @@
 "mk.html": "f989b00bc57537100cc59c2ec0398884b82fb7d1661fdea4e565a72210d70032",
 "nl.html": "3e18e4f30ac31c6f06e636f08bfb5bf5c96be82e0244f2a879cf76d3dd6a1093",
 "pl.html": "5ff847b32181f801ac2d53824310a32df8414fc1de8fbb8efad115bac2069d76",
-"privacy.html": "f7b5b82cb0ef5e6cb6e790570a94212b3475e9fcedf2558ed29af0561ea3f110",
+"privacy.html": "dea7d6d03596d6997e62dca770556b1e968660b2fa42fb22465f9eeffa865aa7",
 "privacy/index.html": "9dc4837392d414e999071012b209369861bf20aa624bf9858b60958fdf3248cc",
 "probe/assets/App-BEuhD6CR.js": "834cd894179b203f47fcbaccc6007dec12fb7910054db08efd38a1dd6cd1d2c7",
 "probe/assets/Assistant-Byq-wWA3.js": "267a92e16253eb28ce0114f3350de5187b2be38931408d3deb2987b705923b77",
