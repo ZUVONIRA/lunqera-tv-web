@@ -1,6 +1,6 @@
 {
-"version": "2026-12-29 06:52",
-"anzahl": 2117,
+"version": "2026-12-29 07:27",
+"anzahl": 2118,
 "dateien": {
 "404.html": "155ca44f163ec54af3954611aa7ac7ac248ad907037276aec178dd4108824b65",
 "BingSiteAuth.xml": "5c3c90a9ae08db682950af35d3a313552f8ed4c14c82357a89a1fd06e517165c",
@@ -1644,6 +1644,7 @@
 "cs.html": "b87da1d8c8528fdfe1239881cfc12ec4606c549cea9a1c4e602cd4906aa0fabc",
 "delete-data.html": "2f7a8ff76ce76a09ed90e2c9703e6e371dc50292011b6ddc6a14383f04ce84bd",
 "delete-data/index.html": "851e1c21b89db308fc63e7826c1c1e68dfa4ea1e9d54e1ace18141b76d322fb8",
+"demo/bbb-logo.webp": "83ed91d88c207eda33dc8d62e34eb8eed63cb89102a084ef0b621232c3642e99",
 "demo/bbb-poster.webp": "18de15170f173ce1c55de45629062c712bb4e63f144810fc68de884b7fc10ddc",
 "demo/bbb-wide.webp": "bf501eb1276e8eec6bb9a578b3d89ebd7eeb01daeebd7ba235dcc06cb688fbc1",
 "demo/bbb.mp4": "12c5ad13309b5582324d314f5fc5dc46a24a9318da405b37073f6acd803f2c4b",
