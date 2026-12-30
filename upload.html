@@ -134,6 +134,20 @@ function errMsg(st,j){
  if(st===403)return t('eLogin');if(st===404)return t('stErr');if(st===429)return t('eLocked');
  if(st===409&&j.error==='FULL')return t('eFull');if(st===413)return t('eBig');if(st==='FILE')return t('eFile');return t('eNet');
 }
+// Nach dem Hochladen selbst nachsehen, ob das Gerät die Playlist abgeholt hat (niemand muss mehr «Prüfen» drücken).
+// Wenige, immer seltenere Anfragen und nur eine Minute lang: Der Server soll dadurch nicht spürbar mehr zu tun haben.
+let watchRun=0;
+function watch(mac,m,done){
+ const run=++watchRun;const at=[8,14,20,26,34,44,56];let i=0;
+ const step=async()=>{
+  if(run!==watchRun)return;
+  let j=null;try{const r=await fetch(UPLOAD_API+'/api/status?mac='+encodeURIComponent(mac));j=await r.json()}catch{}
+  if(run!==watchRun)return;
+  if(j&&j.registered&&j.pending===0){m.className='msg ok';m.textContent=t('upDone');if(done)done();return}
+  if(++i<at.length)setTimeout(step,(at[i]-at[i-1])*1000);else{m.className='msg';m.textContent=t('upLate')}
+ };
+ setTimeout(step,at[0]*1000);
+}
 function render(){
  $('#list').innerHTML=items.map((x,i)=>`<li><div>${esc(x.name)}<small>${esc(x.type)} · ${t('waiting')}</small></div><button class="btn" type="button" data-del="${i}">${t('del')}</button></li>`).join('');
  $('#empty').hidden=items.length>0;
@@ -199,13 +213,15 @@ $('#up').addEventListener('submit',async e=>{e.preventDefault();const m=$('#addM
   btn.disabled=false;
  }
  ['#name','#mf','#m3u','#epg','#xs','#xu','#xp','#ms'].forEach(s=>$(s).value='');$('#ok').checked=false;
- m.className='msg ok';m.textContent=LIVE?t('okUpLive'):t('okUp');
+ m.className='msg ok';m.textContent=LIVE?t('upWait'):t('okUp');
+ if(LIVE)watch(mac,m,()=>{if(auth&&auth.mac===mac)loadList().catch(()=>{})});
 });
 $('#status').addEventListener('submit',async e=>{e.preventDefault();const m=$('#stMsg');const mac=normMac($('#sid').value);
  if(!LIVE){if(mac===DEMO.id){m.className='msg ok';m.textContent=t('stOk').replace('{n}',items.length)}else{m.className='msg err';m.textContent=t('stErr')}return}
  try{const r=await fetch(UPLOAD_API+'/api/status?mac='+encodeURIComponent(mac));const j=await r.json();
   if(!j.registered){m.className='msg err';m.textContent=t('stErr');return}
   m.className='msg ok';m.textContent=t('stOk').replace('{n}',j.pending);
+  if(j.pending>0)watch(mac,m);
  }catch{m.className='msg err';m.textContent=t('eNet')}
 });
 </script>
